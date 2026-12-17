@@ -1,1 +1,1 @@
-https://github.com/violaa20/zakrivayuschiy-teg-f.git
+https://violaa20.github.io/zakrivayuschiy-teg-f/
