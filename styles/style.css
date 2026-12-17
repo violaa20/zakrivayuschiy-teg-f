@@ -209,6 +209,11 @@
  }
 }
 
+.tooltop:focus::after {
+  opacity: 1;
+  visibility: visible;
+}
+
 .card__text-part {
   display: block;
 }
@@ -445,6 +450,15 @@
 }
 
 @media (width <= 375px) {
+  .tooltip::after {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 10%);
+    inset-block-start: 50%;
+
+    inline-size: 180px;
+
+    transform: translateX(-50%);
+  }
   .save-button {
     flex-direction: column;
     padding-block: 15.7px;
