@@ -455,9 +455,7 @@
 .dialog__button {
   inline-size: 100%;
   block-size: var(--button-height); 
-}
 
-.dialog__button__text {
   text-transform: uppercase;
 }
 
