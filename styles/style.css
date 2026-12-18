@@ -165,6 +165,7 @@
   font-style: italic;
 }
 
+
 .tooltip {
   position: relative;
 
@@ -176,14 +177,14 @@
   content: attr(data-tooltip);
   position: absolute;
 
-  inset-block-end: calc(100% + 10px);
+  inset-block-end: calc(100% + 0.625rem);
   inset-block-start: 50%;
 
   z-index: 3;
 
-  inline-size: 230px;
+  inline-size: 16.4em;
   block-size: max-content;
-  padding: 10px;
+  padding: 0.7em;
 
   background-color: var(--bg-color);
   border: var(--border-width) solid var(--accent-color);
@@ -209,7 +210,14 @@
  }
 }
 
-.tooltop:focus::after {
+@media (hover: none) {
+  .tooltip:focus::after {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+.tooltip:focus-visible::after {
   opacity: 1;
   visibility: visible;
 }
@@ -447,6 +455,30 @@
 .dialog__button {
   inline-size: 100%;
   block-size: var(--button-height); 
+}
+
+.dialog__button__text {
+  text-transform: uppercase;
+}
+
+@media (width <=600px) {
+  .tooltip-container {
+    position: relative;
+  }
+
+  .tooltip {
+    position: static;
+  }
+
+  .tooltip::after {
+    inset-inline-start: 50%;
+    inset-block-start: auto;
+    inset-block-end: calc(100% + 0.625rem);
+
+    inline-size: min (16.4em, 100%);
+
+    transform: translateX(-50%);
+  }
 }
 
 @media (width <= 375px) {
