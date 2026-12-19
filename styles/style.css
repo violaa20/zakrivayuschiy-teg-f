@@ -165,10 +165,11 @@
   font-style: italic;
 }
 
+.tooltip-container {
+  position: relative;
+}
 
 .tooltip {
-  position: relative;
-
   text-decoration: underline dashed 2px;
   text-underline-offset: 3px;
 }
@@ -177,14 +178,13 @@
   content: attr(data-tooltip);
   position: absolute;
 
-  inset-block-end: calc(100% + 0.625rem);
-  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inset-block-end: calc(100% + 10px);
 
   z-index: 3;
 
-  inline-size: 16.4em;
-  block-size: max-content;
-  padding: 0.7em;
+  inline-size: min(230px, 100%);
+  padding: 10px;
 
   background-color: var(--bg-color);
   border: var(--border-width) solid var(--accent-color);
@@ -194,7 +194,7 @@
   font-size: var(--tooltip-font-size);
   line-height: var(--tooltip-line-height);
 
-  transform: translateY(-50%);
+  transform: translateX(-50%);
 
   visibility: hidden;
   opacity: 0;
@@ -459,36 +459,7 @@
   text-transform: uppercase;
 }
 
-@media (width <=600px) {
-  .tooltip-container {
-    position: relative;
-  }
-
-  .tooltip {
-    position: static;
-  }
-
-  .tooltip::after {
-    inset-inline-start: 50%;
-    inset-block-start: auto;
-    inset-block-end: calc(100% + 0.625rem);
-
-    inline-size: min (16.4em, 100%);
-
-    transform: translateX(-50%);
-  }
-}
-
 @media (width <= 375px) {
-  .tooltip::after {
-    inset-block-start: auto;
-    inset-block-end: calc(100% + 10%);
-    inset-block-start: 50%;
-
-    inline-size: 180px;
-
-    transform: translateX(-50%);
-  }
   .save-button {
     flex-direction: column;
     padding-block: 15.7px;

@@ -29,12 +29,12 @@
   --card-content-gap: 25px;
   --label-stroke-color: #fff;
 
-  --button-font-size: 0.875rem;
+  --button-font-size: 14px;
   --button-line-height: 0.9;
   --button-height: 38px;
   --button-text-color: #fff;
 
-  --tooltip-font-size: 0.875rem;
+  --tooltip-font-size: 14px;
   --tooltip-line-height: 1.2;
 
   --contour-color: #000;
